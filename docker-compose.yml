@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: darkshield
+      POSTGRES_USER: darkshield
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-darkshield_local_dev}
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U darkshield -d darkshield"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://darkshield:${POSTGRES_PASSWORD:-darkshield_local_dev}@db:5432/darkshield
+    ports: ["8000:8000"]
+    depends_on: {db: {condition: service_healthy}}
+  web:
+    build: ./frontend
+    ports: ["5173:5173"]
+    environment: {VITE_API_URL: http://localhost:8000}
+    depends_on: [api]
+volumes:
+  postgres_data:
