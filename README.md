@@ -13,7 +13,9 @@ AI Lab prototype for security log anomaly detection and threat triage. It ingest
 3. Frontend in another terminal: `cd frontend`, `npm install`, `npm run dev` (http://localhost:5173).
 4. Click **Load demo data** or upload a CSV. CSV columns `timestamp`, `source_ip`, `event_type`, `failed_attempts`, `bytes_sent`, `port`, and `status` are supported; missing columns receive safe defaults.
 
-If the API is unavailable, the dashboard shows clearly labeled illustrative offline preview data. Preview scores are display examples, not live model output.\n\n## PostgreSQL with Docker
+If the API is unavailable, the dashboard shows clearly labeled illustrative offline preview data. Preview scores are display examples, not live model output.
+
+## PostgreSQL with Docker
 Run `docker compose up --build`. The app is at http://localhost:5173 and API at http://localhost:8000. Data persists in the `postgres_data` volume.
 
 ## Model and scoring
